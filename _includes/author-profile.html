@@ -6,31 +6,6 @@
 
 <div itemscope itemtype="http://schema.org/Person">
 
-  <!-- Stile di forzatura per centrare l'immagine dell'avatar -->
-  <style>
-    .author__avatar {
-      display: flex !important;
-      justify-content: center !important;
-      align-items: center !important;
-      width: 100% !important;
-      text-align: center !important;
-      margin-bottom: 20px !important;
-    }
-    .author__avatar img {
-      float: none !important;
-      margin: 0 auto !important;
-      width: 180px !important;      
-      max-width: 180px !important;  
-      height: auto !important;
-    }
-    @media (max-width: 64em) {
-      .author__avatar img {
-        width: 160px !important;    
-        max-width: 160px !important;
-      }
-    }
-  </style>
-
   <div class="author__avatar">
     {% if author.avatar contains "://" %}
       <img src="{{ author.avatar }}" alt="{{ author.name }}"  fetchpriority="high" />
@@ -39,125 +14,33 @@
     {% endif %}
   </div>
 
-  <!-- Contenitore Nome e Bio completamente centrato rispetto all'avatar -->
-  <div class="author__content" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
-    <h3 class="author__name" style="margin-bottom: 12px; width: 100%;">{{ author.name }}</h3>
-    {% if author.pronouns %}<p class="author__pronouns" style="margin-top: -8px; margin-bottom: 10px;">{{ author.pronouns }}</p>{% endif %}
-    
+  <div class="author__content">
+    <h3 class="author__name">{{ author.name }}</h3>
+    {% if author.pronouns %}<p class="author__pronouns">{{ author.pronouns }}</p>{% endif %}
+
     {% if author.bio %}
-      <div class="author__bio" itemprop="description" style="width: 100%; box-sizing: border-box; display: flex; justify-content: center;">
+      <div class="author__bio" itemprop="description">
         {% if author.name == "Ivan Cucchi" %}
-          
-          <!-- DIGITAL BUSINESS CARD CONTAINER (Centrato e Bilanciato) -->
-          <div class="academic-business-card" style="
-            background: var(--home-surface, #ffffff);
-            background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent-soft) 60%, transparent) 0%, transparent 100%);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-            max-width: 100%;
-            box-sizing: border-box;
-            text-align: center;
-          ">
-            <div style="position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 70%); pointer-events: none;"></div>
-
-            <span style="display: block; font-weight: 800; color: var(--accent); font-size: 0.88em; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; line-height: 1.3; overflow-wrap: break-word;">
-              Application Specialist in AI
-            </span>
-            
-            <span style="display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.76em; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); white-space: nowrap;">
-              {% include icon.html name="flask" %} Life Science Team
-            </span>
-            
-            <div style="height: 1px; background: var(--line); margin-bottom: 12px; width: 100%;"></div>
-
-            <div style="font-size: 0.92em; color: var(--ink); font-weight: 700; line-height: 1.35; margin-bottom: 4px;">
-              Sweden AI Factory
-            </div>
-            
-            <div style="font-size: 0.84em; color: inherit; opacity: 0.85; font-weight: 500; line-height: 1.45; display: inline-block; text-align: center;">
+          {%- comment -%} Business card in place of the plain bio. {%- endcomment %}
+          <div class="author-card">
+            <div class="author-card__glow" aria-hidden="true"></div>
+            <span class="author-card__role">Application Specialist in AI</span>
+            <span class="author-card__team">{% include icon.html name="flask" %} Life Science Team</span>
+            <div class="author-card__rule" aria-hidden="true"></div>
+            <div class="author-card__org">Sweden AI Factory</div>
+            <div class="author-card__affil">
               <div>{% include icon.html name="building" %} Stockholm University</div>
-              <div style="opacity: 0.8; font-weight: 400; margin-top: 2px;">{% include icon.html name="pin" %} Office: SciLifeLab</div>
+              <div class="author-card__office">{% include icon.html name="pin" %} Office: SciLifeLab</div>
             </div>
           </div>
-
         {% else %}
-          <div style="width: 100%;">{{ author.bio }}</div>
+          <div class="author__bio-text">{{ author.bio }}</div>
         {% endif %}
       </div>
     {% endif %}
   </div>
 
-  <div class="author__urls-wrapper" style="margin-top: 25px; display: flex; flex-direction: column; align-items: center; width: 100%;">
-    <button class="btn btn--inverse" style="display: none;">Follow</button>
-    
-    <style>
-      /* Griglia dei Social ad Allineamento Centrale Rigoroso */
-      .modern-social-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-        padding: 0;
-        margin: 0 auto !important;
-        list-style: none !important;
-        width: 100%;
-        max-width: 100%;
-        justify-content: center;
-      }
-      
-      .modern-social-grid li {
-        margin: 0 !important;
-        padding: 0 !important;
-        list-style-type: none !important;
-        display: flex;
-        justify-content: center;
-      }
-      
-      .social-card-link {
-        display: flex;
-        align-items: center;
-        justify-content: center; /* Centra il contenuto dentro la singola pillola */
-        padding: 8px 10px;
-        min-height: 44px;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        text-decoration: none !important;
-        transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
-        width: 100%; /* Occupa tutto lo spazio della sua cella */
-        box-sizing: border-box;
-      }
-      
-      .social-card-text {
-        font-size: 0.78em !important;
-        font-weight: 600;
-        color: var(--ink);
-        transition: color 0.2s ease;
-      }
-      
-      .social-card-link .ico {
-        width: 16px;
-        height: 16px;
-        margin-right: 6px;
-        color: var(--muted);
-        transition: transform 0.2s ease, color 0.2s ease;
-      }
-      
-      /* Hover: one accent colour for every profile link */
-      .social-card-link:hover { background: var(--accent-soft); border-color: var(--accent); }
-      .social-card-link:hover .ico, .social-card-link:hover .social-card-text { color: var(--accent); }
-      @media (prefers-reduced-motion: no-preference) {
-        .social-card-link:hover .ico { transform: scale(1.1); }
-      }
-      @media (max-width: 240px) {
-        .modern-social-grid { grid-template-columns: 1fr; }
-      }
-    </style>
-
+  <div class="author__urls-wrapper">
     <ul class="modern-social-grid">
       <!-- Email -->
       {% if author.email %}
@@ -227,33 +110,22 @@
       {% endif %}
     </ul>
 
-    <!-- Altri Link / Posizione Geografica Perfettamente Centrata (Mobile & Desktop Adaptive) -->
-    <div style="margin-top: 20px; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;">
-      
+    <div class="author__extras">
       {% if author.location %}
-        <!-- Rimossa la classe 'author__desktop' che rompeva il layout su mobile -->
-        <div style="color: var(--primary-color, inherit); opacity: 0.85; font-size: 0.82em; font-weight: 600; display: flex; justify-content: center; align-items: center; margin-bottom: 4px; width: 100%;">
-          {% include icon.html name="pin" %}&nbsp;{{ author.location }}
-        </div>
+        <div class="author__location">{% include icon.html name="pin" %}&nbsp;{{ author.location }}</div>
       {% endif %}
-      
-      <!-- Cluster dei link testuali residui con padding di sicurezza -->
-      <ul style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; font-size: 0.8em; opacity: 0.75; width: 100%;">
-        {% if author.uri %}
-          <li><a href="{{ author.uri }}" style="color: inherit; text-decoration: none; font-weight: 500;">{% include icon.html name="globe" %} Website</a></li>
-        {% endif %}
-        {% if author.twitter %}
-          <li><a href="https://twitter.com/{{ author.twitter }}" style="color: inherit; text-decoration: none; font-weight: 500;">{% include icon.html name="x" %} X</a></li>
-        {% endif %}
-        
-        {% if author.academia %} <li style="margin:0;"><a href="{{ author.academia }}" style="color:inherit; text-decoration:none;">{% include icon.html name="book" %} Academia</a></li> {% endif %}
-        {% if author.arxiv %} <li style="margin:0;"><a href="{{ author.arxiv }}" style="color:inherit; text-decoration:none;">{% include icon.html name="file" %} arXiv</a></li> {% endif %}      
-        {% if author.inspire-hep %} <li style="margin:0;"><a href="{{ author.inspire-hep }}" style="color:inherit; text-decoration:none;">{% include icon.html name="file" %} INSPIRE</a></li> {% endif %}      
-        {% if author.pubmed %} <li style="margin:0;"><a href="{{ author.pubmed }}" style="color:inherit; text-decoration:none;">{% include icon.html name="file" %} PubMed</a></li> {% endif %}                        
-        {% if author.scopus %} <li style="margin:0;"><a href="{{ author.scopus }}" style="color:inherit; text-decoration:none;">{% include icon.html name="file" %} Scopus</a></li> {% endif %}
-        {% if author.semantic %} <li style="margin:0;"><a href="{{ author.semantic }}" style="color:inherit; text-decoration:none;">{% include icon.html name="scholar" %} Semantic</a></li> {% endif %}
-      </ul>
 
+      {%- comment -%} Profiles without a pill of their own. {%- endcomment %}
+      <ul class="author__more-links">
+        {% if author.uri %}<li><a href="{{ author.uri }}">{% include icon.html name="globe" %} Website</a></li>{% endif %}
+        {% if author.twitter %}<li><a href="https://twitter.com/{{ author.twitter }}">{% include icon.html name="x" %} X</a></li>{% endif %}
+        {% if author.academia %}<li><a href="{{ author.academia }}">{% include icon.html name="book" %} Academia</a></li>{% endif %}
+        {% if author.arxiv %}<li><a href="{{ author.arxiv }}">{% include icon.html name="file" %} arXiv</a></li>{% endif %}
+        {% if author.inspire-hep %}<li><a href="{{ author.inspire-hep }}">{% include icon.html name="file" %} INSPIRE</a></li>{% endif %}
+        {% if author.pubmed %}<li><a href="{{ author.pubmed }}">{% include icon.html name="file" %} PubMed</a></li>{% endif %}
+        {% if author.scopus %}<li><a href="{{ author.scopus }}">{% include icon.html name="file" %} Scopus</a></li>{% endif %}
+        {% if author.semantic %}<li><a href="{{ author.semantic }}">{% include icon.html name="scholar" %} Semantic</a></li>{% endif %}
+      </ul>
     </div>
   </div>
 </div>
