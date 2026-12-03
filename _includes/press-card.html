@@ -3,8 +3,9 @@
   The card has id="press-<id>" so news items and the "Covered in" box on a
   publication page can link straight to it (/media/#press-<id>).
   With `publication`, it links to that paper (matched on its slug). The quote
-  sits beside the card on wide screens. `level` sets the title's heading
-  level (default 3, under a section h2; the Media page passes 2).
+  is a small line under the summary; `hide_quote=true` leaves it out (the
+  /about/ section does, the Media page shows it). `level` sets the title's
+  heading level (default 3, under a section h2; the Media page passes 2).
   Styles: layout/_press.scss.
 {%- endcomment -%}
 {%- include base_path -%}
@@ -28,6 +29,12 @@
     {%- if item.summary %}
     <p class="press-summary">{{ item.summary }}</p>
     {%- endif %}
+    {%- if item.quote and include.hide_quote != true %}
+    <figure class="press-quote">
+      <blockquote><p>“{{ item.quote }}”</p></blockquote>
+      <figcaption>{% if item.quote_by %}{{ item.quote_by }}{% else %}Ivan Cucchi, in the {{ kind }}{% endif %}</figcaption>
+    </figure>
+    {%- endif %}
     <div class="ui-btns">
       <a class="ui-btn ui-btn--primary" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{% include icon.html name="ext" %}<span>Read the {{ kind }}</span></a>
       {%- if paper %}
@@ -35,10 +42,4 @@
       {%- endif %}
     </div>
   </div>
-  {%- if item.quote %}
-  <figure class="press-quote">
-    <blockquote><p>“{{ item.quote }}”</p></blockquote>
-    <figcaption>{% if item.quote_by %}{{ item.quote_by }}{% else %}Ivan Cucchi, in the {{ kind }}{% endif %}</figcaption>
-  </figure>
-  {%- endif %}
 </article>

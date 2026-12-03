@@ -1,5 +1,5 @@
-# Recent news shown as a timeline on the home page (_pages/about.md,
-# _includes/news-timeline.html).
+# Recent news shown as a timeline on /about/ (_pages/about-me.md,
+# _includes/news-timeline.html). Only the five most recent are shown.
 #
 # Newest first — items are rendered in the order written here.
 #

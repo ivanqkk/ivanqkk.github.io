@@ -15,6 +15,34 @@
 #                without the date, lower case, e.g. "molecule"); adds an
 #                "About the paper" button and a "Covered in" box on that page
 
+# The three Sweden AI Factory posts show only year and month (from the URL);
+# the day is an estimate, used for ordering only (cards show "Mon YYYY").
+- id: saif-neuro-chatbot
+  outlet: Sweden AI Factory
+  kind: Client story
+  date: 2026-12-01
+  author: Rebecca Forsberg
+  title: "Using AI to ask neuroscience data questions in ordinary language"
+  url: https://swedenaifactory.se/client-stories/2026/12/using-ai-to-ask-neuroscience-data-questions-in-ordinary-language/
+  summary: "A project I am involved in: with Roksana Khalid’s team at Stockholm University, a chatbot-style tool that lets researchers query Allen Institute neuroscience data in ordinary language through a locally run open-source model, with six models compared on accuracy and uncertainty on the Arrhenius supercomputer."
+
+- id: saif-metascience-hackathon
+  outlet: Sweden AI Factory
+  kind: Blog post
+  date: 2026-11-17
+  title: "A Week at the AI for Metascience Hackathon"
+  url: https://swedenaifactory.se/blog/2026/11/a-week-at-the-ai-for-metascience-hackathon/
+  summary: "A look back at the AI4Metascience NeurIPS Hackathon with Stockholm AI and BergetAI, where I was on the Sweden AI Factory organising and mentoring team; teams built RAG systems, research assistants and multi-agent prototypes for mining research questions and verifying papers."
+
+- id: saif-life-science-seminar
+  outlet: Sweden AI Factory
+  kind: Blog post
+  date: 2026-10-20
+  author: Misgina Tsighe Hagos
+  title: "Reflections from the Sweden AI Factory for Life Science seminar"
+  url: https://swedenaifactory.se/blog/2026/10/reflections-from-the-sweden-ai-factory-for-life-science-seminar/
+  summary: "Report from the life science seminar co-organised by Sweden AI Factory and SciLifeLab Linköping at Linköping University, where the Sweden AI Factory life science experts presented on AI, generative AI and agentic AI, alongside client talks on cardiac contraction analysis and cryo-EM data."
+
 - id: scilifelab-saif
   outlet: SciLifeLab
   kind: News

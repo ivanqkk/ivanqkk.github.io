@@ -40,10 +40,12 @@ scripts: [timeline, cite, events]
 <h2 class="home-section-title" id="news">News</h2>
 
 {% comment %}
-  Items live in _data/news.yml, newest first. The timeline line fills as the
-  page scrolls (assets/js/timeline.js); without JavaScript it is drawn full.
+  Items live in _data/news.yml, newest first; only the five most recent are
+  shown (older ones stay in the file but are not published anywhere). The
+  timeline line fills as the page scrolls (assets/js/timeline.js); without
+  JavaScript it is drawn full.
 {% endcomment %}
-{% include news-timeline.html items=site.data.news %}
+{% include news-timeline.html items=site.data.news max=5 %}
 
 <h2 class="home-section-title" id="recent">Recent publications</h2>
 
@@ -65,10 +67,11 @@ scripts: [timeline, cite, events]
 <h2 class="home-section-title" id="media">In the media</h2>
 
 {% comment %}
-  The most recent item of _data/press.yml; all of them are on /media/.
+  The most recent item of _data/press.yml, without its quote; all of them,
+  quotes included, are on /media/.
 {% endcomment %}
 {%- assign latest_press = site.data.press | sort: "date" | reverse | first %}
-{% include press-card.html item=latest_press %}
+{% include press-card.html item=latest_press hide_quote=true %}
 
 <div class="section-more">
   <a href="{{ base_path }}/media/" class="inline-link">All coverage {% include icon.html name="arrow-right" %}</a>
