@@ -17,7 +17,7 @@ layout: compress
     {%- endcomment -%}
     <script>
       if (/^#(about|upcoming|focus|news|recent|media|background|lineage)$/.test(location.hash)) {
-        location.replace('{{ base_path }}/about/' + location.hash);
+        location.replace('{{ base_path }}/about/' + (/^#(background|focus)$/.test(location.hash) ? '#about' : location.hash));
       }
     </script>
     {% include head.html %}

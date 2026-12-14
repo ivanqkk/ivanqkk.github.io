@@ -99,14 +99,18 @@
   max-width: 62ch;
   margin: 6px 0 0;
 
+  /* Quiet links: body colour on a hairline; the accent and a thicker line
+     come in on hover or keyboard focus */
   a {
-    color: var(--accent);
+    color: var(--ink);
     text-decoration: none;
     background:
-      linear-gradient(currentColor, currentColor) 0 100% / 0% 2px no-repeat,
-      linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent)) 0 100% / 100% 1px no-repeat;
+      linear-gradient(var(--accent), var(--accent)) 0 100% / 0% 2px no-repeat,
+      linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
 
-    &:hover { background-size: 100% 2px, 100% 1px; }
+    &:hover,
+    &:focus-visible { color: var(--accent); background-size: 100% 2px, 100% 1px; }
+    &:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   }
 }
 
@@ -119,5 +123,5 @@
 @media (prefers-reduced-motion: no-preference) {
   .tl-progress { transition: transform 0.12s linear; }
   .dot { transition: background-color 0.35s var(--ease), transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-  .tl-text a { transition: background-size 0.35s var(--ease); }
+  .tl-text a { transition: background-size 0.35s var(--ease), color 0.25s; }
 }

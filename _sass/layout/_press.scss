@@ -144,3 +144,37 @@
   .press-title a { transition: background-size 0.35s var(--ease); }
   .press { transition: border-color 0.25s; }
 }
+
+/* --------------------------------------------------------------------------
+   Compact list on /about/: one line per item
+   -------------------------------------------------------------------------- */
+.press-mini {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+
+    &:first-child { padding-top: 0; }
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; text-underline-offset: 4px; }
+    &:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  }
+}
+
+.press-mini-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
