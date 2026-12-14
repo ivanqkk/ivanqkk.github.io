@@ -15,12 +15,20 @@
 #                without the date, lower case, e.g. "molecule"); adds an
 #                "About the paper" button and a "Covered in" box on that page
 
-# The three Sweden AI Factory posts show only year and month (from the URL);
-# the day is an estimate, used for ordering only (cards show "Mon YYYY").
+# The Sweden AI Factory posts show only year and month (from the URL); the
+# day is an estimate, used for ordering only (cards show "Mon YYYY").
+- id: saif-responsible-ai-youth
+  outlet: Sweden AI Factory
+  kind: News
+  date: 2026-12-10
+  title: "Exploring Responsible AI to Support Young People Facing Violence"
+  url: https://swedenaifactory.se/news/2026/12/exploring-responsible-ai-to-support-young-people-facing-violence/
+  summary: "With the Swedish non-profit 1000 Möjligheter, whether a Swedish-language AI chatbot could complement its support services for young people affected by violence and exploitation; I was on the Sweden AI Factory team that advised on LLM limits, guardrails, testing, data management and the EU AI Act."
+
 - id: saif-neuro-chatbot
   outlet: Sweden AI Factory
   kind: Client story
-  date: 2026-12-01
+  date: 2026-12-03
   author: Rebecca Forsberg
   title: "Using AI to ask neuroscience data questions in ordinary language"
   url: https://swedenaifactory.se/client-stories/2026/12/using-ai-to-ask-neuroscience-data-questions-in-ordinary-language/
@@ -29,7 +37,7 @@
 - id: saif-metascience-hackathon
   outlet: Sweden AI Factory
   kind: Blog post
-  date: 2026-11-17
+  date: 2026-11-19
   title: "A Week at the AI for Metascience Hackathon"
   url: https://swedenaifactory.se/blog/2026/11/a-week-at-the-ai-for-metascience-hackathon/
   summary: "A look back at the AI4Metascience NeurIPS Hackathon with Stockholm AI and BergetAI, where I was on the Sweden AI Factory organising and mentoring team; teams built RAG systems, research assistants and multi-agent prototypes for mining research questions and verifying papers."
@@ -37,7 +45,7 @@
 - id: saif-life-science-seminar
   outlet: Sweden AI Factory
   kind: Blog post
-  date: 2026-10-20
+  date: 2026-10-22
   author: Misgina Tsighe Hagos
   title: "Reflections from the Sweden AI Factory for Life Science seminar"
   url: https://swedenaifactory.se/blog/2026/10/reflections-from-the-sweden-ai-factory-for-life-science-seminar/
